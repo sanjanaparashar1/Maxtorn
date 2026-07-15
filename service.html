@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maxtorn — Our Services</title>
+    <meta name="description" content="Explore Maxtorn's premium software development services: Web, Mobile, AI, Cloud, and more." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #070b14;
+            color: #e8edf5;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0e1422;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #4f6cf7, #7a4df0);
+            border-radius: 12px;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        section {
+            padding: 100px 0;
+            position: relative;
+        }
+        h2 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #7a9aff, #4f6cf7, #7a4df0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-sub {
+            color: #8899bb;
+            max-width: 560px;
+            font-size: 1.1rem;
+            margin-bottom: 48px;
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #070b14;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 24px;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loader-ring {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 3px solid rgba(79, 108, 247, 0.1);
+            border-top-color: #4f6cf7;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .loader-text {
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: #4f6cf7;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(7, 11, 20, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 10px 0;
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .logo span {
+            color: #4f6cf7;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #b0c0e0;
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4f6cf7;
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #fff;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a.active {
+            color: #fff;
+        }
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: #4f6cf7;
+            padding: 10px 28px;
+            border-radius: 60px;
+            color: white !important;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(79, 108, 247, 0.35);
+            color: white !important;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: #e8edf5;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== SEARCH ===== */
+        .search-container {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .search-input {
+            padding: 8px 16px 8px 40px;
+            border-radius: 60px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.03);
+            color: white;
+            font-size: 0.85rem;
+            width: 180px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+        .search-input::placeholder {
+            color: #8899bb;
+        }
+        .search-input:focus {
+            width: 240px;
+            border-color: #4f6cf7;
+            background: rgba(255, 255, 255, 0.06);
+        }
+        .search-icon {
+            position: absolute;
+            left: 14px;
+            color: #8899bb;
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+        .search-results {
+            position: absolute;
+            top: calc(100% + 8px);
+            left: 0;
+            right: 0;
+            background: rgba(7, 11, 20, 0.98);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 16px;
+            padding: 12px 0;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 999;
+        }
+        .search-results.active {
+            display: block;
+        }
+        .search-result-item {
+            padding: 10px 20px;
+            color: #b0c0e0;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .search-result-item:hover {
+            background: rgba(79, 108, 247, 0.08);
+            color: #fff;
+        }
+        .search-result-item strong {
+            color: #4f6cf7;
+        }
+        .no-results {
+            padding: 16px 20px;
+            color: #8899bb;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        /* ===== HERO ===== */
+        .page-hero {
+            min-height: 60vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.12;
+            pointer-events: none;
+        }
+        .page-hero .orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            top: -20%;
+            right: -10%;
+            background: #4f6cf7;
+        }
+        .page-hero .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            bottom: -20%;
+            left: -10%;
+            background: #7a4df0;
+        }
+        .page-hero h1 {
+            font-size: clamp(3rem, 8vw, 4.8rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+        .page-hero p {
+            font-size: 1.2rem;
+            color: #b0c0e0;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        /* ===== SERVICES GRID ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 28px;
+        }
+        .service-card {
+            padding: 36px 28px;
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+            position: relative;
+            overflow: hidden;
+            cursor: default;
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(79, 108, 247, 0.25), transparent, rgba(122, 77, 240, 0.25));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .service-card:hover::before {
+            opacity: 1;
+        }
+        .service-card:hover {
+            transform: translateY(-8px);
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(79, 108, 247, 0.15);
+            box-shadow: 0 20px 60px rgba(79, 108, 247, 0.06);
+        }
+        .service-icon {
+            font-size: 2.8rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .service-card h3 {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 8px;
+        }
+        .service-card p {
+            font-size: 0.95rem;
+            color: #8899bb;
+            margin-bottom: 16px;
+            line-height: 1.7;
+        }
+        .service-features {
+            list-style: none;
+            padding: 0;
+            margin-top: 12px;
+        }
+        .service-features li {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            color: #b0c0e0;
+            padding: 4px 0;
+        }
+        .service-features li::before {
+            content: '✓';
+            color: #4f6cf7;
+            font-weight: 700;
+        }
+        .service-tag {
+            display: inline-block;
+            background: rgba(79, 108, 247, 0.1);
+            border: 1px solid rgba(79, 108, 247, 0.15);
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-size: 0.7rem;
+            color: #7a9aff;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: 4px;
+        }
+        .service-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 16px;
+            color: #4f6cf7;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: gap 0.3s ease;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+        .service-cta:hover {
+            gap: 14px;
+        }
+
+        /* ===== SIDEBAR ===== */
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+        }
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -90%;
+            width: 90%;
+            height: 100vh;
+            background: #0a0f1e;
+            z-index: 2001;
+            padding: 40px 48px;
+            overflow-y: auto;
+            transition: right 0.5s cubic-bezier(0.2, 0.9, 0.4, 1);
+            border-left: 1px solid rgba(255, 255, 255, 0.04);
+            box-shadow: -20px 0 60px rgba(0, 0, 0, 0.5);
+        }
+        .sidebar.open {
+            right: 0;
+        }
+        .sidebar-close {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.02);
+            color: #e8edf5;
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .sidebar-close:hover {
+            background: rgba(255, 255, 255, 0.06);
+            transform: rotate(90deg);
+            border-color: #4f6cf7;
+        }
+        .sidebar-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding-top: 20px;
+        }
+        .sidebar-content .service-icon-big {
+            font-size: 4rem;
+            margin-bottom: 16px;
+            display: block;
+        }
+        .sidebar-content h2 {
+            font-size: 2.6rem;
+            margin-bottom: 12px;
+        }
+        .sidebar-content .service-desc {
+            font-size: 1.1rem;
+            color: #b0c0e0;
+            line-height: 1.8;
+            margin-bottom: 24px;
+        }
+        .sidebar-content .detail-section {
+            margin-top: 28px;
+        }
+        .sidebar-content .detail-section h4 {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #fff;
+        }
+        .sidebar-content .detail-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .sidebar-content .detail-section ul li {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 8px 0;
+            color: #b0c0e0;
+            font-size: 0.95rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.02);
+        }
+        .sidebar-content .detail-section ul li::before {
+            content: '✦';
+            color: #4f6cf7;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+        .sidebar-content .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .sidebar-content .tech-tags span {
+            background: rgba(79, 108, 247, 0.08);
+            border: 1px solid rgba(79, 108, 247, 0.12);
+            padding: 6px 16px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            color: #7a9aff;
+        }
+        .sidebar-content .sidebar-cta {
+            margin-top: 32px;
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+        }
+        .btn-primary {
+            background: #4f6cf7;
+            color: white;
+            box-shadow: 0 8px 40px rgba(79, 108, 247, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 48px rgba(79, 108, 247, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+        }
+
+        /* ===== PROCESS ===== */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .process-step {
+            text-align: center;
+            padding: 24px 16px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            transition: all 0.3s ease;
+        }
+        .process-step:hover {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: rgba(79, 108, 247, 0.15);
+            transform: translateY(-4px);
+        }
+        .process-step .step-num {
+            font-size: 2.4rem;
+            font-weight: 800;
+            color: #4f6cf7;
+            opacity: 0.4;
+            margin-bottom: 8px;
+        }
+        .process-step h4 {
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        .process-step p {
+            font-size: 0.85rem;
+            color: #8899bb;
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            background: rgba(79, 108, 247, 0.04);
+            border: 1px solid rgba(79, 108, 247, 0.08);
+            border-radius: 40px;
+            padding: 60px 48px;
+            text-align: center;
+        }
+        .cta-section h2 {
+            margin-bottom: 12px;
+        }
+        .cta-section p {
+            color: #b0c0e0;
+            max-width: 500px;
+            margin: 0 auto 28px;
+            font-size: 1.1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 60px 0 32px;
+            margin-top: 40px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-brand p {
+            color: #8899bb;
+            font-size: 0.9rem;
+            max-width: 300px;
+            margin-top: 12px;
+        }
+        .footer-col h5 {
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        .footer-col a {
+            display: block;
+            color: #8899bb;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover {
+            color: #fff;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: #8899bb;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 16px;
+        }
+        .footer-socials a {
+            color: #8899bb;
+            transition: color 0.2s;
+            font-size: 1.2rem;
+        }
+        .footer-socials a:hover {
+            color: #fff;
+        }
+
+        /* ===== FLOATING ===== */
+        .float-whatsapp {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 56px;
+            height: 56px;
+            border-radius: 56px;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(37, 211, 102, 0.3);
+            z-index: 99;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .float-whatsapp:hover {
+            transform: scale(1.1) rotate(-4deg);
+        }
+        .back-top {
+            position: fixed;
+            bottom: 96px;
+            right: 28px;
+            width: 48px;
+            height: 48px;
+            border-radius: 48px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 99;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-top:hover {
+            background: #4f6cf7;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(79, 108, 247, 0.3);
+        }
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4f6cf7, #7a4df0);
+            z-index: 1001;
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+            .sidebar {
+                padding: 32px 24px;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(7, 11, 20, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 80px 32px 32px;
+                gap: 24px;
+                transition: right 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+                border-left: 1px solid rgba(255, 255, 255, 0.04);
+                align-items: flex-start;
+            }
+            .nav-links.open {
+                right: 0;
+            }
+            .hamburger {
+                display: flex;
+                z-index: 1001;
+            }
+            .search-input {
+                width: 120px;
+            }
+            .search-input:focus {
+                width: 160px;
+            }
+            .page-hero h1 {
+                font-size: 2.6rem;
+            }
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .process-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            section {
+                padding: 60px 0;
+            }
+            .cta-section {
+                padding: 40px 24px;
+            }
+            .sidebar {
+                width: 100%;
+                right: -100%;
+                padding: 24px 20px;
+            }
+            .sidebar-content h2 {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            .process-grid {
+                grid-template-columns: 1fr;
+            }
+            .search-input {
+                width: 100px;
+            }
+            .search-input:focus {
+                width: 140px;
+            }
+        }
+
+        /* ===== MOUSE GLOW ===== */
+        .cursor-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle, rgba(79, 108, 247, 0.04) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: left 0.08s ease-out, top 0.08s ease-out;
+            mix-blend-mode: screen;
+        }
+
+        /* ===== SIDEBAR SCROLLBAR ===== */
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background: #4f6cf7;
+            border-radius: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LOADER ===== -->
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">MAXTORN</div>
+    </div>
+
+    <!-- ===== PROGRESS BAR ===== -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- ===== CURSOR GLOW ===== -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Maxtorn<span>.</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="service.html" class="active">Services</a></li>
+                <li><a href="index.html#portfolio">Portfolio</a></li>
+                <li><a href="index.html#tech">Tech</a></li>
+                <li><a href="index.html#testimonials">Testimonials</a></li>
+                <li><a href="index.html#contact" class="nav-cta">Get Started</a></li>
+            </ul>
+            <div style="display:flex;align-items:center;gap:16px;">
+                <div class="search-container">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search services..." />
+                    <div class="search-results" id="searchResults"></div>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== SIDEBAR OVERLAY ===== -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ===== SIDEBAR ===== -->
+    <div class="sidebar" id="sidebar">
+        <button class="sidebar-close" id="sidebarClose">✕</button>
+        <div class="sidebar-content" id="sidebarContent">
+            <!-- Dynamic content loaded via JS -->
+        </div>
+    </div>
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="page-hero">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="container" style="position:relative;z-index:2;">
+            <span class="service-tag" style="font-size:0.85rem;padding:6px 20px;margin-bottom:16px;display:inline-block;">✦ Full-Service Digital Agency</span>
+            <h1>Our <span class="gradient-text">Services</span></h1>
+            <p>End-to-end digital solutions crafted with precision, innovation, and a relentless focus on quality. From concept to deployment, we deliver excellence.</p>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES GRID ===== -->
+    <section>
+        <div class="container">
+            <div class="services-grid" id="servicesGrid">
+                <!-- 12 services with detailed info -->
+                <div class="service-card" data-index="0">
+                    <span class="service-icon">🌐</span>
+                    <h3>Website Development</h3>
+                    <p>High-performance, responsive websites built with modern frameworks. SEO-optimized, blazing fast, and pixel-perfect.</p>
+                    <ul class="service-features">
+                        <li>Custom WordPress / React / Next.js</li>
+                        <li>E-commerce & CMS integration</li>
+                        <li>Performance optimization & SEO</li>
+                    </ul>
+                    <span class="service-tag">Popular</span>
+                    <button class="service-cta" data-index="0">Learn More →</button>
+                </div>
+
+                <div class="service-card" data-index="1">
+                    <span class="service-icon">📱</span>
+                    <h3>Mobile App Development</h3>
+                    <p>Native & cross-platform mobile experiences that users love. iOS, Android, and Flutter/React Native solutions.</p>
+                    <ul class="service-features">
+                        <li>Native iOS & Android</li>
+                        <li>Cross-platform (Flutter, React Native)</li>
+                        <li>App store submission & support</li>
+                    </ul>
+                    <span class="service-tag">Trending</span>
+                    <button class="service-cta" data-index="1">Learn More →</button>
+                </div>
+
+                <div class="service-card" data-index="2">
+                    <span class="service-icon">🎨</span>
+                    <h3>UI/UX Design</h3>
+                    <p>User-centered design that delights. We create intuitive, beautiful interfaces that drive engagement and conversions.</p>
+                    <ul class="service-features">
+                        <li>User research & persona development</li>
+                        <li>Wireframing & prototyping</li>
+                        <li>Design systems & accessibility</li>
+                    </ul>
+                    <span class="service-tag">Award-Winning</span>
+                    <button class="service-cta" data-index="2">Learn More →</button>
+                </div>
+
+                <div class="service-card" data-index="3">
+                    <span class="service-icon">🤖</span>
+                    <h3>AI Development</h3>
+                    <p>Intelligent solutions powered by AI. From chatbots to predictive analytics, we build smart systems that transform businesses.</p>
+                    <ul class="service-features">
+                        <li>LLM integration & fine-tuning</li>
+                        <li>Computer vision & NLP</li>
+                        <li>Predictive analytics & automation</li>
+                    </ul>
+                    <span class="service-tag">Cutting-Edge</span>
+                    <button class="service-cta" data-index="3">Learn More →</button>
+                </div>
+
+                <div class="service-card" data-index="4">
+                    <span class="service-icon">☁️</span>
+                    <h3>Cloud Solutions</h3>
+                    <p>Scalable cloud infrastructure & deployment. AWS, Azure, GCP — we architect reliable, cost-effective cloud systems.</p>
+                    <ul class="service-features">
+                        <li>Cloud migration & strategy</li>
+                        <li>DevOps & CI/CD pipelines</li>
+                        <li>Serverless & microservices</li>
+                    </ul>
+                    <span class="service-tag">Enterprise</span>
+                    <button class="service-cta" data-index="4">Learn More →</button>
+                </div>
+
+                <div class="service-card" data-index="5">
+                    <span class="service-icon">🔗</span>
+                    <h3>API Development</h3>
+                    <p>Robust, secure, and scalable APIs. RESTful, GraphQL, and gRPC solutions for seamless integration.</p>
+                    <ul class="service-features">
+                        <li>RESTful & GraphQL APIs</li>
+                        <li>API security & rate limiting</li>
+                        <li>Comprehensive documentation</li>
+                    </ul>
+                    <span class="service-tag">Secure</span>
+                    <button class="service-cta" data-index="5">Learn More →</button>
+                </div>
+
+                <div class="service-card" data-index="6">
+                    <span class="service-icon">📊</span>
+                    <h3>SaaS Development</h3>
+                    <p>Full-cycle SaaS product development. From idea to launch, we build scalable, multi-tenant SaaS platforms.</p>
+                    <ul class="service-features">
+                        <li>Multi-tenant architecture</li>
+                        <li>Subscription & billing integration</li>
+                        <li>Analytics & dashboard</li>
+                    </ul>
+                    <span class="service-tag">Popular</span>
+                    <button class="service-cta" data-index="6">Learn More →</button>
+                </div>
+
+                <div class="service-card" data-index="7">
+                    <span class="service-icon">🛒</span>
+                    <h3>Ecommerce Solutions</h3>
+                    <p>Custom ecommerce platforms that convert. Shopify, WooCommerce, Magento, or fully custom solutions.</p>
+                    <ul class="service-features">
+                        <li>Custom ecommerce development</li>
+                        <li>Payment gateway integration</li>
+                        <li>Inventory & order management</li>
+                    </ul>
+                    <span class="service-tag">High-Volume</span>
+                    <button class="service-cta" data-index="7">Learn More →</button>
+                </div>
+
+                <div class="service-card" data-index="8">
+                    <span class="service-icon">⚙️</span>
+                    <h3>Business Automation</h3>
+                    <p>Streamline operations with smart automation. We build custom tools that eliminate manual work and boost efficiency.</p>
+                    <ul class="service-features">
+                        <li>Workflow automation</li>
+                        <li>CRM & ERP integration</li>
+                        <li>Custom dashboards & reports</li>
+                    </ul>
+                    <span class="service-tag">Efficient</span>
+                    <button class="service-cta" data-index="8">Learn More →</button>
+                </div>
+
+                <div class="service-card" data-index="9">
+                    <span class="service-icon">🛠️</span>
+                    <h3>Software Maintenance</h3>
+                    <p>Ongoing support & performance optimization. We keep your software secure, updated, and running at peak performance.</p>
+                    <ul class="service-features">
+                        <li>Bug fixes & security patches</li>
+                        <li>Performance monitoring & optimization</li>
+                        <li>Feature enhancements</li>
+                    </ul>
+                    <span class="service-tag">Reliable</span>
+                    <button class="service-cta" data-index="9">Learn More →</button>
+                </div>
+
+                <div class="service-card" data-index="10">
+                    <span class="service-icon">👥</span>
+                    <h3>Dedicated Development Teams</h3>
+                    <p>Build with our expert development teams. Flexible engagement models for short-term or long-term projects.</p>
+                    <ul class="service-features">
+                        <li>Full-stack, frontend, backend teams</li>
+                        <li>Agile & scrum methodology</li>
+                        <li>Transparent communication</li>
+                    </ul>
+                    <span class="service-tag">Flexible</span>
+                    <button class="service-cta" data-index="10">Learn More →</button>
+                </div>
+
+                <div class="service-card" data-index="11">
+                    <span class="service-icon">🚀</span>
+                    <h3>Startup MVPs</h3>
+                    <p>Launch your idea fast with a polished MVP. We help startups validate, build, and iterate quickly.</p>
+                    <ul class="service-features">
+                        <li>Rapid prototyping & development</li>
+                        <li>Lean methodology & validation</li>
+                        <li>Investor-ready MVP</li>
+                    </ul>
+                    <span class="service-tag">Startup-Friendly</span>
+                    <button class="service-cta" data-index="11">Learn More →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROCESS ===== -->
+    <section>
+        <div class="container">
+            <h2>Our <span class="gradient-text">Process</span></h2>
+            <p class="section-sub">A proven, transparent workflow that delivers excellence at every step.</p>
+            <div class="process-grid">
+                <div class="process-step"><div class="step-num">01</div><h4>Discovery</h4><p>Understand your vision, goals, and requirements.</p></div>
+                <div class="process-step"><div class="step-num">02</div><h4>Strategy</h4><p>Plan the architecture, tech stack, and roadmap.</p></div>
+                <div class="process-step"><div class="step-num">03</div><h4>Design</h4><p>Create intuitive, beautiful UI/UX designs.</p></div>
+                <div class="process-step"><div class="step-num">04</div><h4>Development</h4><p>Build with agile sprints and continuous delivery.</p></div>
+                <div class="process-step"><div class="step-num">05</div><h4>Testing</h4><p>Rigorous QA to ensure quality and performance.</p></div>
+                <div class="process-step"><div class="step-num">06</div><h4>Launch</h4><p>Deploy, monitor, and handover with full support.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section>
+        <div class="container">
+            <div class="cta-section">
+                <h2>Ready to Build <span class="gradient-text">Something Amazing?</span></h2>
+                <p>Let's discuss your project and turn your vision into reality. Get a free consultation today.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;">
+                    <a href="index.html#contact" class="btn btn-primary">Start Your Project →</a>
+                    <a href="index.html#contact" class="btn btn-secondary">Book Free Consultation</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 style="font-size:1.6rem;">Maxtorn<span style="color:#4f6cf7;">.</span></h3>
+                    <p>Building digital products that shape tomorrow. Trusted by 220+ clients worldwide.</p>
+                </div>
+                <div class="footer-col"><h5>Services</h5><a href="service.html">Web Development</a><a href="service.html">Mobile Apps</a><a href="service.html">AI Solutions</a><a href="service.html">Cloud</a></div>
+                <div class="footer-col"><h5>Resources</h5><a href="#">Blog</a><a href="#">Case Studies</a><a href="#">Documentation</a><a href="#">Careers</a></div>
+                <div class="footer-col"><h5>Company</h5><a href="index.html">About</a><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="index.html#contact">Contact</a></div>
+                <div class="footer-col"><h5>Connect</h5><a href="#">LinkedIn</a><a href="#">Twitter</a><a href="#">GitHub</a><a href="#">YouTube</a></div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Maxtorn. All rights reserved. Made with ❤️ in India</span>
+                <div class="footer-socials">
+                    <a href="#">✕</a>
+                    <a href="#">●</a>
+                    <a href="#">◆</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== FLOATING ELEMENTS ===== -->
+    <button class="float-whatsapp" aria-label="Contact on WhatsApp" onclick="alert('📱 WhatsApp: +91 98765 43210\n\nChat with our team instantly!')">💬</button>
+    <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+    <script>
+        // ===== SERVICE DATA =====
+        const serviceData = [{
+            icon: '🌐',
+            title: 'Website Development',
+            description: 'We build high-performance, responsive websites using modern frameworks like React, Next.js, and WordPress. Our websites are SEO-optimized, blazing fast, and pixel-perfect.',
+            details: [
+                'Custom WordPress / React / Next.js development',
+                'E-commerce & CMS integration (Shopify, WooCommerce, Sanity)',
+                'Performance optimization & SEO best practices',
+                'Responsive & mobile-first design',
+                'Security hardening & SSL implementation'
+            ],
+            tech: ['React', 'Next.js', 'WordPress', 'Tailwind CSS', 'Node.js'],
+            price: 'Starting from $2,500',
+            timeline: '4-8 weeks'
+        }, {
+            icon: '📱',
+            title: 'Mobile App Development',
+            description: 'We create native and cross-platform mobile experiences that users love. Our apps are built for iOS, Android, and hybrid platforms with a focus on performance and user engagement.',
+            details: [
+                'Native iOS (Swift) & Android (Kotlin) development',
+                'Cross-platform (Flutter, React Native) solutions',
+                'App store submission & ongoing support',
+                'Push notifications & real-time features',
+                'Offline capability & sync'
+            ],
+            tech: ['Flutter', 'React Native', 'Swift', 'Kotlin', 'Firebase'],
+            price: 'Starting from $5,000',
+            timeline: '8-12 weeks'
+        }, {
+            icon: '🎨',
+            title: 'UI/UX Design',
+            description: 'Our user-centered design process creates intuitive, beautiful interfaces that drive engagement and conversions. We focus on accessibility and delightful user experiences.',
+            details: [
+                'User research & persona development',
+                'Wireframing & interactive prototyping',
+                'Design systems & component libraries',
+                'Accessibility (WCAG) compliance',
+                'Usability testing & iteration'
+            ],
+            tech: ['Figma', 'Adobe XD', 'Sketch', 'InVision', 'Zeplin'],
+            price: 'Starting from $1,800',
+            timeline: '3-6 weeks'
+        }, {
+            icon: '🤖',
+            title: 'AI Development',
+            description: 'We build intelligent solutions powered by artificial intelligence. From chatbots to predictive analytics, our AI systems transform businesses with data-driven insights.',
+            details: [
+                'LLM integration & fine-tuning (GPT, Claude, Llama)',
+                'Computer vision & natural language processing',
+                'Predictive analytics & recommendation engines',
+                'AI-powered automation & workflow optimization',
+                'Custom ML model development'
+            ],
+            tech: ['OpenAI', 'Python', 'TensorFlow', 'PyTorch', 'LangChain'],
+            price: 'Starting from $6,000',
+            timeline: '8-16 weeks'
+        }, {
+            icon: '☁️',
+            title: 'Cloud Solutions',
+            description: 'We design and implement scalable cloud infrastructure on AWS, Azure, and GCP. Our solutions are reliable, cost-effective, and built for growth.',
+            details: [
+                'Cloud migration & strategy consulting',
+                'DevOps & CI/CD pipeline setup',
+                'Serverless & microservices architecture',
+                'Cloud security & compliance',
+                'Cost optimization & monitoring'
+            ],
+            tech: ['AWS', 'Azure', 'GCP', 'Docker', 'Kubernetes', 'Terraform'],
+            price: 'Starting from $4,000',
+            timeline: '6-10 weeks'
+        }, {
+            icon: '🔗',
+            title: 'API Development',
+            description: 'We build robust, secure, and scalable APIs that power your applications. RESTful, GraphQL, and gRPC solutions designed for seamless integration.',
+            details: [
+                'RESTful & GraphQL API design',
+                'API security (OAuth, JWT, API keys)',
+                'Rate limiting & request throttling',
+                'Comprehensive API documentation (Swagger, Postman)',
+                'Performance optimization & caching'
+            ],
+            tech: ['Node.js', 'Express', 'GraphQL', 'gRPC', 'PostgreSQL', 'MongoDB'],
+            price: 'Starting from $3,000',
+            timeline: '4-8 weeks'
+        }, {
+            icon: '📊',
+            title: 'SaaS Development',
+            description: 'We build scalable, multi-tenant SaaS platforms from idea to launch. Our full-cycle development includes billing, analytics, and enterprise-grade features.',
+            details: [
+                'Multi-tenant architecture design',
+                'Subscription & billing integration (Stripe, Paddle)',
+                'Analytics dashboards & reporting',
+                'User management & role-based access',
+                'White-labeling & customization'
+            ],
+            tech: ['React', 'Node.js', 'MongoDB', 'Stripe', 'AWS', 'Redis'],
+            price: 'Starting from $8,000',
+            timeline: '12-20 weeks'
+        }, {
+            icon: '🛒',
+            title: 'Ecommerce Solutions',
+            description: 'We build custom ecommerce platforms that drive sales and conversions. From Shopify to fully custom solutions, we create seamless shopping experiences.',
+            details: [
+                'Custom ecommerce development',
+                'Payment gateway integration (Stripe, PayPal, Razorpay)',
+                'Inventory & order management systems',
+                'Product recommendations & personalization',
+                'Analytics & conversion optimization'
+            ],
+            tech: ['Shopify', 'WooCommerce', 'Magento', 'React', 'Node.js'],
+            price: 'Starting from $4,500',
+            timeline: '8-14 weeks'
+        }, {
+            icon: '⚙️',
+            title: 'Business Automation',
+            description: 'We build custom automation tools that eliminate manual work, streamline operations, and boost efficiency across your organization.',
+            details: [
+                'Workflow automation & process optimization',
+                'CRM & ERP integration (Salesforce, HubSpot, SAP)',
+                'Custom dashboards & real-time reports',
+                'Data migration & synchronization',
+                'Document management & approval workflows'
+            ],
+            tech: ['Node.js', 'Python', 'Zapier', 'Make', 'Salesforce', 'HubSpot'],
+            price: 'Starting from $3,500',
+            timeline: '6-12 weeks'
+        }, {
+            icon: '🛠️',
+            title: 'Software Maintenance',
+            description: 'We provide ongoing support, security updates, and performance optimization for your software. Keep your applications secure and running at peak performance.',
+            details: [
+                'Bug fixes & security patches',
+                'Performance monitoring & optimization',
+                'Feature enhancements & improvements',
+                'Database optimization & migration',
+                '24/7 monitoring & incident response'
+            ],
+            tech: ['AWS', 'Azure', 'New Relic', 'Datadog', 'Sentry'],
+            price: 'Starting from $1,200/month',
+            timeline: 'Ongoing'
+        }, {
+            icon: '👥',
+            title: 'Dedicated Development Teams',
+            description: 'Build with our expert development teams. We offer flexible engagement models for short-term projects or long-term partnerships with transparent communication.',
+            details: [
+                'Full-stack, frontend, and backend teams',
+                'Agile & scrum development methodology',
+                'Transparent communication & daily standups',
+                'Project management & delivery oversight',
+                'Knowledge transfer & documentation'
+            ],
+            tech: ['React', 'Node.js', 'Python', 'AWS', 'Docker', 'PostgreSQL'],
+            price: 'Starting from $8,000/month',
+            timeline: 'Flexible'
+        }, {
+            icon: '🚀',
+            title: 'Startup MVPs',
+            description: 'Launch your idea fast with a polished MVP. We help startups validate concepts, build quickly, and iterate based on user feedback to achieve product-market fit.',
+            details: [
+                'Rapid prototyping & development',
+                'Lean methodology & validation',
+                'Investor-ready MVP with presentation',
+                'User testing & feedback integration',
+                'Scale-ready architecture'
+            ],
+            tech: ['React', 'Node.js', 'Firebase', 'Supabase', 'Stripe'],
+            price: 'Starting from $5,000',
+            timeline: '6-10 weeks'
+        }];
+
+        // ===== SIDEBAR FUNCTIONALITY =====
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const sidebarContent = document.getElementById('sidebarContent');
+        const sidebarClose = document.getElementById('sidebarClose');
+
+        function openSidebar(index) {
+            const data = serviceData[index];
+            if (!data) return;
+
+            sidebarContent.innerHTML = `
+                <span class="service-icon-big">${data.icon}</span>
+                <h2>${data.title}</h2>
+                <p class="service-desc">${data.description}</p>
+                <div class="detail-section">
+                    <h4>✦ What We Deliver</h4>
+                    <ul>
+                        ${data.details.map(d => `<li>${d}</li>`).join('')}
+                    </ul>
+                </div>
+                <div class="detail-section">
+                    <h4>🛠️ Technologies Used</h4>
+                    <div class="tech-tags">
+                        ${data.tech.map(t => `<span>${t}</span>`).join('')}
+                    </div>
+                </div>
+                <div class="detail-section" style="display:flex;gap:32px;flex-wrap:wrap;margin-top:20px;">
+                    <div><strong style="color:#fff;">💰 Pricing</strong><br><span style="color:#b0c0e0;">${data.price}</span></div>
+                    <div><strong style="color:#fff;">⏱️ Timeline</strong><br><span style="color:#b0c0e0;">${data.timeline}</span></div>
+                </div>
+                <div class="sidebar-cta">
+                    <a href="index.html#contact" class="btn btn-primary">Get Started →</a>
+                    <button class="btn btn-secondary" onclick="closeSidebar()">Close</button>
+                </div>
+            `;
+
+            // Open sidebar with animation
+            sidebar.classList.add('open');
+            sidebarOverlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSidebar() {
+            sidebar.classList.remove('open');
+            sidebarOverlay.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Event listeners
+        document.querySelectorAll('.service-cta').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const index = parseInt(btn.dataset.index);
+                openSidebar(index);
+            });
+        });
+
+        sidebarClose.addEventListener('click', closeSidebar);
+        sidebarOverlay.addEventListener('click', closeSidebar);
+
+        // Close on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeSidebar();
+        });
+
+        // ===== LOADER =====
+        window.addEventListener('load', () => {
+            document.getElementById('loader').classList.add('hidden');
+        });
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // ===== HAMBURGER =====
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ===== PROGRESS BAR =====
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            document.getElementById('progressBar').style.width = (scrollTop / height) * 100 + '%';
+        });
+
+        // ===== BACK TO TOP =====
+        document.getElementById('backTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== CURSOR GLOW =====
+        const cursorGlow = document.getElementById('cursorGlow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        // ===== SEARCH FUNCTIONALITY =====
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+        const allServices = document.querySelectorAll('.service-card');
+
+        const searchData = [];
+        allServices.forEach((card, index) => {
+            const title = card.querySelector('h3')?.textContent || '';
+            const desc = card.querySelector('p')?.textContent || '';
+            const features = card.querySelectorAll('.service-features li');
+            let featureText = '';
+            features.forEach(li => featureText += li.textContent + ' ');
+            searchData.push({
+                index,
+                title,
+                desc,
+                featureText,
+                element: card
+            });
+        });
+
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase().trim();
+            if (query.length === 0) {
+                searchResults.classList.remove('active');
+                allServices.forEach(card => card.style.display = '');
+                return;
+            }
+
+            const results = searchData.filter(item => {
+                return item.title.toLowerCase().includes(query) ||
+                    item.desc.toLowerCase().includes(query) ||
+                    item.featureText.toLowerCase().includes(query);
+            });
+
+            allServices.forEach(card => card.style.display = 'none');
+            results.forEach(r => r.element.style.display = '');
+
+            searchResults.innerHTML = '';
+            if (results.length === 0) {
+                searchResults.innerHTML = '<div class="no-results">No services found</div>';
+            } else {
+                results.slice(0, 5).forEach(r => {
+                    const div = document.createElement('div');
+                    div.className = 'search-result-item';
+                    div.innerHTML = `<strong>${r.title}</strong> — ${r.desc.substring(0, 60)}...`;
+                    div.addEventListener('click', () => {
+                        r.element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        searchResults.classList.remove('active');
+                        searchInput.value = '';
+                        allServices.forEach(card => card.style.display = '');
+                    });
+                    searchResults.appendChild(div);
+                });
+            }
+            searchResults.classList.add('active');
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.search-container')) {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        // ===== 3D TILT ON CARDS =====
+        document.querySelectorAll('.service-card, .process-step').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(600px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-4px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(600px) rotateY(0) rotateX(0) translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

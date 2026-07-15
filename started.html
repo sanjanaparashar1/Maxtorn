@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maxtorn — Get Started</title>
+    <meta name="description" content="Start your digital journey with Maxtorn. Transparent pricing, free domain & hosting, and expert development teams." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #070b14;
+            color: #e8edf5;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0e1422;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, #4f6cf7, #7a4df0);
+            border-radius: 12px;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        section {
+            padding: 80px 0;
+            position: relative;
+        }
+        h2 {
+            font-size: clamp(2.2rem, 5vw, 3.6rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+        .gradient-text {
+            background: linear-gradient(135deg, #7a9aff, #4f6cf7, #7a4df0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .section-sub {
+            color: #8899bb;
+            max-width: 560px;
+            font-size: 1.1rem;
+            margin-bottom: 48px;
+        }
+
+        /* ===== LOADING SCREEN ===== */
+        #loader {
+            position: fixed;
+            inset: 0;
+            background: #070b14;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 24px;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+        .loader-ring {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: 3px solid rgba(79, 108, 247, 0.1);
+            border-top-color: #4f6cf7;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .loader-text {
+            font-weight: 600;
+            letter-spacing: 4px;
+            color: #4f6cf7;
+        }
+
+        /* ===== NAVBAR ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 16px 0;
+            transition: all 0.3s ease;
+            background: transparent;
+        }
+        .navbar.scrolled {
+            background: rgba(7, 11, 20, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 10px 0;
+        }
+        .navbar .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .logo span {
+            color: #4f6cf7;
+        }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #b0c0e0;
+            transition: color 0.2s;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #4f6cf7;
+            transition: width 0.3s ease;
+        }
+        .nav-links a:hover {
+            color: #fff;
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .nav-links a.active {
+            color: #fff;
+        }
+        .nav-links a.active::after {
+            width: 100%;
+        }
+        .nav-cta {
+            background: #4f6cf7;
+            padding: 10px 28px;
+            border-radius: 60px;
+            color: white !important;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        .nav-cta::after {
+            display: none !important;
+        }
+        .nav-cta:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 32px rgba(79, 108, 247, 0.35);
+            color: white !important;
+        }
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 8px;
+        }
+        .hamburger span {
+            display: block;
+            width: 26px;
+            height: 2px;
+            background: #e8edf5;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===== HERO ===== */
+        .page-hero {
+            min-height: 50vh;
+            display: flex;
+            align-items: center;
+            padding-top: 100px;
+            position: relative;
+            overflow: hidden;
+        }
+        .page-hero .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.12;
+            pointer-events: none;
+        }
+        .page-hero .orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            top: -20%;
+            right: -10%;
+            background: #4f6cf7;
+        }
+        .page-hero .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            bottom: -20%;
+            left: -10%;
+            background: #7a4df0;
+        }
+        .page-hero h1 {
+            font-size: clamp(3rem, 8vw, 4.8rem);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+        }
+        .page-hero p {
+            font-size: 1.2rem;
+            color: #b0c0e0;
+            max-width: 600px;
+            line-height: 1.8;
+        }
+
+        /* ===== COMPANY DESCRIPTION ===== */
+        .company-desc {
+            background: rgba(79, 108, 247, 0.03);
+            border: 1px solid rgba(79, 108, 247, 0.06);
+            border-radius: 28px;
+            padding: 48px;
+            margin-bottom: 40px;
+        }
+        .company-desc h3 {
+            font-size: 1.6rem;
+            margin-bottom: 12px;
+        }
+        .company-desc p {
+            color: #b0c0e0;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            max-width: 800px;
+        }
+        .company-desc .highlight {
+            display: inline-block;
+            background: rgba(79, 108, 247, 0.1);
+            border: 1px solid rgba(79, 108, 247, 0.12);
+            padding: 4px 16px;
+            border-radius: 60px;
+            font-size: 0.85rem;
+            color: #7a9aff;
+            margin-top: 12px;
+        }
+
+        /* ===== PRICING ===== */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+            margin-top: 40px;
+        }
+        .pricing-card {
+            border-radius: 28px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 32px 28px;
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .pricing-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 28px;
+            padding: 1px;
+            background: linear-gradient(135deg, rgba(79, 108, 247, 0.15), transparent, rgba(122, 77, 240, 0.15));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        .pricing-card:hover::before {
+            opacity: 1;
+        }
+        .pricing-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(79, 108, 247, 0.15);
+            box-shadow: 0 20px 60px rgba(79, 108, 247, 0.06);
+        }
+        .pricing-card.popular {
+            border-color: #4f6cf7;
+            background: rgba(79, 108, 247, 0.04);
+        }
+        .pricing-card .badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: #4f6cf7;
+            color: white;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 4px 14px;
+            border-radius: 60px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .pricing-card .plan-icon {
+            font-size: 2.4rem;
+            margin-bottom: 8px;
+        }
+        .pricing-card .plan-name {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+        .pricing-card .plan-sub {
+            color: #8899bb;
+            font-size: 0.9rem;
+            margin-bottom: 16px;
+        }
+        .pricing-card .price {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+        .pricing-card .price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #8899bb;
+        }
+        .pricing-card .price-desc {
+            color: #8899bb;
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+        .pricing-card .features {
+            list-style: none;
+            padding: 0;
+            margin: 16px 0 24px;
+        }
+        .pricing-card .features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+            color: #b0c0e0;
+            font-size: 0.9rem;
+        }
+        .pricing-card .features li::before {
+            content: '✓';
+            color: #4f6cf7;
+            font-weight: 700;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1);
+            width: 100%;
+            justify-content: center;
+        }
+        .btn-primary {
+            background: #4f6cf7;
+            color: white;
+            box-shadow: 0 8px 40px rgba(79, 108, 247, 0.3);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 16px 48px rgba(79, 108, 247, 0.4);
+        }
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.04);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-3px);
+        }
+        .btn-outline-primary {
+            background: transparent;
+            color: #4f6cf7;
+            border: 2px solid #4f6cf7;
+        }
+        .btn-outline-primary:hover {
+            background: #4f6cf7;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        /* ===== PROJECT CREATION FORM ===== */
+        .form-section {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 28px;
+            padding: 48px;
+            margin-top: 40px;
+        }
+        .form-section h3 {
+            font-size: 1.6rem;
+            margin-bottom: 8px;
+        }
+        .form-section .form-sub {
+            color: #8899bb;
+            margin-bottom: 32px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+        .form-group label {
+            font-weight: 500;
+            font-size: 0.9rem;
+            color: #b0c0e0;
+        }
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 14px 18px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            background: rgba(255, 255, 255, 0.02);
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            outline: none;
+            font-family: inherit;
+        }
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #4f6cf7;
+            background: rgba(255, 255, 255, 0.04);
+        }
+        .form-group select option {
+            background: #0a0f1e;
+            color: white;
+        }
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-group .helper {
+            font-size: 0.75rem;
+            color: #667799;
+            margin-top: 2px;
+        }
+
+        /* ===== FREE DOMAIN & HOSTING ===== */
+        .free-offer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            background: rgba(79, 108, 247, 0.04);
+            border: 1px solid rgba(79, 108, 247, 0.08);
+            border-radius: 28px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+        .free-offer .offer-icon {
+            font-size: 3rem;
+        }
+        .free-offer h4 {
+            font-size: 1.3rem;
+            margin-bottom: 4px;
+        }
+        .free-offer p {
+            color: #b0c0e0;
+            font-size: 0.95rem;
+        }
+        .free-offer .offer-details {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        .free-offer .offer-details span {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 4px 16px;
+            border-radius: 60px;
+            font-size: 0.8rem;
+            color: #7a9aff;
+        }
+
+        /* ===== CTA ===== */
+        .cta-section {
+            background: rgba(79, 108, 247, 0.04);
+            border: 1px solid rgba(79, 108, 247, 0.08);
+            border-radius: 40px;
+            padding: 60px 48px;
+            text-align: center;
+        }
+        .cta-section h2 {
+            margin-bottom: 12px;
+        }
+        .cta-section p {
+            color: #b0c0e0;
+            max-width: 500px;
+            margin: 0 auto 28px;
+            font-size: 1.1rem;
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 60px 0 32px;
+            margin-top: 40px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        .footer-brand p {
+            color: #8899bb;
+            font-size: 0.9rem;
+            max-width: 300px;
+            margin-top: 12px;
+        }
+        .footer-col h5 {
+            font-weight: 600;
+            margin-bottom: 16px;
+            font-size: 0.95rem;
+        }
+        .footer-col a {
+            display: block;
+            color: #8899bb;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            transition: color 0.2s;
+        }
+        .footer-col a:hover {
+            color: #fff;
+        }
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.04);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: #8899bb;
+        }
+        .footer-socials {
+            display: flex;
+            gap: 16px;
+        }
+        .footer-socials a {
+            color: #8899bb;
+            transition: color 0.2s;
+            font-size: 1.2rem;
+        }
+        .footer-socials a:hover {
+            color: #fff;
+        }
+
+        /* ===== FLOATING ===== */
+        .float-whatsapp {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            width: 56px;
+            height: 56px;
+            border-radius: 56px;
+            background: #25D366;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            box-shadow: 0 8px 32px rgba(37, 211, 102, 0.3);
+            z-index: 99;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .float-whatsapp:hover {
+            transform: scale(1.1) rotate(-4deg);
+        }
+        .back-top {
+            position: fixed;
+            bottom: 96px;
+            right: 28px;
+            width: 48px;
+            height: 48px;
+            border-radius: 48px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: white;
+            font-size: 20px;
+            cursor: pointer;
+            z-index: 99;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .back-top:hover {
+            background: #4f6cf7;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 32px rgba(79, 108, 247, 0.3);
+        }
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, #4f6cf7, #7a4df0);
+            z-index: 1001;
+            width: 0%;
+            transition: width 0.1s;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+            .free-offer {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(7, 11, 20, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 80px 32px 32px;
+                gap: 24px;
+                transition: right 0.4s cubic-bezier(0.2, 0.9, 0.4, 1);
+                border-left: 1px solid rgba(255, 255, 255, 0.04);
+                align-items: flex-start;
+            }
+            .nav-links.open {
+                right: 0;
+            }
+            .hamburger {
+                display: flex;
+                z-index: 1001;
+            }
+            .page-hero h1 {
+                font-size: 2.6rem;
+            }
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            .form-section {
+                padding: 24px;
+            }
+            .company-desc {
+                padding: 24px;
+            }
+            .free-offer {
+                padding: 24px;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 24px;
+            }
+            section {
+                padding: 60px 0;
+            }
+            .cta-section {
+                padding: 40px 24px;
+            }
+        }
+        @media (max-width: 480px) {
+            .page-hero h1 {
+                font-size: 2rem;
+            }
+            .pricing-card .price {
+                font-size: 2.2rem;
+            }
+        }
+
+        /* ===== MOUSE GLOW ===== */
+        .cursor-glow {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 0;
+            background: radial-gradient(circle, rgba(79, 108, 247, 0.04) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+            transition: left 0.08s ease-out, top 0.08s ease-out;
+            mix-blend-mode: screen;
+        }
+
+        /* ===== ESTIMATE DISPLAY ===== */
+        .estimate-display {
+            background: rgba(79, 108, 247, 0.06);
+            border: 1px solid rgba(79, 108, 247, 0.1);
+            border-radius: 16px;
+            padding: 20px 24px;
+            margin-top: 20px;
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .estimate-display.show {
+            display: flex;
+        }
+        .estimate-display .est-label {
+            color: #8899bb;
+            font-size: 0.9rem;
+        }
+        .estimate-display .est-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #4f6cf7;
+        }
+        .estimate-display .est-breakdown {
+            color: #b0c0e0;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ===== LOADER ===== -->
+    <div id="loader">
+        <div class="loader-ring"></div>
+        <div class="loader-text">MAXTORN</div>
+    </div>
+
+    <!-- ===== PROGRESS BAR ===== -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- ===== CURSOR GLOW ===== -->
+    <div class="cursor-glow" id="cursorGlow"></div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="logo">Maxtorn<span>.</span></a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="service.html">Services</a></li>
+                <li><a href="portfolio.html">Portfolio</a></li>
+                <li><a href="tech.html">Tech Stack</a></li>
+                <li><a href="get-started.html" class="active">Get Started</a></li>
+                <li><a href="index.html#contact" class="nav-cta">Contact</a></li>
+            </ul>
+            <div style="display:flex;align-items:center;gap:16px;">
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== PAGE HERO ===== -->
+    <section class="page-hero">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="container" style="position:relative;z-index:2;">
+            <span style="display:inline-block;background:rgba(79,108,247,0.1);border:1px solid rgba(79,108,247,0.15);padding:6px 20px;border-radius:60px;font-size:0.85rem;color:#7a9aff;margin-bottom:16px;">✦ Start Your Digital Journey</span>
+            <h1>Get Started with <span class="gradient-text">Maxtorn</span></h1>
+            <p>From concept to launch — we help you build amazing digital products with transparent pricing, free domain & hosting, and expert development teams.</p>
+        </div>
+    </section>
+
+    <!-- ===== COMPANY DESCRIPTION ===== -->
+    <section style="padding-top:0;">
+        <div class="container">
+            <div class="company-desc">
+                <h3>🚀 Why Choose <span class="gradient-text">Maxtorn</span></h3>
+                <p>
+                    Maxtorn is a rapidly growing software development company delivering innovative digital solutions worldwide. 
+                    With <strong>220+ successful projects</strong> completed in the last 4 years, we've helped businesses, 
+                    startups, and enterprises build <strong>websites, mobile apps, SaaS platforms, AI solutions, and more</strong>.
+                </p>
+                <p style="margin-top:12px;">
+                    We combine <strong>modern technologies</strong> with <strong>agile methodologies</strong> to deliver 
+                    high-quality products that scale. Our transparent development process, dedicated teams, and 
+                    <strong>24×7 support</strong> ensure your project's success.
+                </p>
+                <span class="highlight">🏆 Trusted by 220+ clients across 15+ countries</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICING SECTION ===== -->
+    <section style="padding-top:0;">
+        <div class="container">
+            <h2>Transparent <span class="gradient-text">Pricing</span></h2>
+            <p class="section-sub">Choose a plan that fits your needs. All plans include free domain & hosting for 1 year.</p>
+
+            <div class="pricing-grid">
+                <!-- Starter Plan -->
+                <div class="pricing-card">
+                    <span class="plan-icon">🌱</span>
+                    <div class="plan-name">Starter</div>
+                    <div class="plan-sub">Perfect for small businesses</div>
+                    <div class="price">₹10,000 <span>/ project</span></div>
+                    <div class="price-desc">5-10 pages • 2 weeks delivery</div>
+                    <ul class="features">
+                        <li>Business Website / Landing Page</li>
+                        <li>5-10 Pages with Responsive Design</li>
+                        <li>Basic SEO Optimization</li>
+                        <li>Contact Form Integration</li>
+                        <li>Free Domain (.com/.in) for 1 Year</li>
+                        <li>Free Hosting for 1 Year</li>
+                        <li>2 Rounds of Revisions</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('Starter', 10000)">Get Started →</button>
+                </div>
+
+                <!-- Professional Plan -->
+                <div class="pricing-card popular">
+                    <span class="badge">🔥 Most Popular</span>
+                    <span class="plan-icon">🚀</span>
+                    <div class="plan-name">Professional</div>
+                    <div class="plan-sub">Ideal for growing businesses</div>
+                    <div class="price">₹20,000 <span>/ project</span></div>
+                    <div class="price-desc">15-20 pages • 3-4 weeks delivery</div>
+                    <ul class="features">
+                        <li>Corporate Website / Ecommerce</li>
+                        <li>15-20 Pages with Custom Design</li>
+                        <li>Advanced SEO Optimization</li>
+                        <li>Payment Gateway Integration</li>
+                        <li>Free Domain (.com/.in) for 1 Year</li>
+                        <li>Free Hosting for 1 Year</li>
+                        <li>5 Rounds of Revisions</li>
+                        <li>Priority Support</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('Professional', 20000)">Get Started →</button>
+                </div>
+
+                <!-- Business Plan -->
+                <div class="pricing-card">
+                    <span class="plan-icon">🏢</span>
+                    <div class="plan-name">Business</div>
+                    <div class="plan-sub">For established enterprises</div>
+                    <div class="price">₹30,000 <span>/ project</span></div>
+                    <div class="price-desc">30+ pages • 6-8 weeks delivery</div>
+                    <ul class="features">
+                        <li>Custom Web Application / SaaS</li>
+                        <li>30+ Pages with Advanced Features</li>
+                        <li>Full SEO & Performance Optimization</li>
+                        <li>Payment Gateway & CRM Integration</li>
+                        <li>Free Domain (.com/.in) for 1 Year</li>
+                        <li>Free Hosting for 1 Year</li>
+                        <li>Unlimited Revisions</li>
+                        <li>24×7 Premium Support</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('Business', 30000)">Get Started →</button>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="pricing-card">
+                    <span class="plan-icon">💎</span>
+                    <div class="plan-name">Enterprise</div>
+                    <div class="plan-sub">Custom solutions for scale</div>
+                    <div class="price">₹50,000+ <span>/ project</span></div>
+                    <div class="price-desc">Custom scope • 8+ weeks delivery</div>
+                    <ul class="features">
+                        <li>AI Solutions / Custom Software</li>
+                        <li>Fully Custom Scope & Design</li>
+                        <li>AI Integration & Advanced Analytics</li>
+                        <li>Multi-vendor / Multi-tenant Support</li>
+                        <li>Free Domain (.com/.in) for 1 Year</li>
+                        <li>Free Hosting for 1 Year</li>
+                        <li>Unlimited Revisions</li>
+                        <li>Dedicated Team & 24×7 Support</li>
+                    </ul>
+                    <button class="btn btn-primary" onclick="selectPlan('Enterprise', 50000)">Get Started →</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FREE DOMAIN & HOSTING OFFER ===== -->
+    <section style="padding-top:0;">
+        <div class="container">
+            <div class="free-offer">
+                <div>
+                    <div class="offer-icon">🌐</div>
+                    <h4>Free Domain & Hosting for 1 Year</h4>
+                    <p>Every project comes with a free domain name (.com, .in, .org) and 1 year of premium hosting. No hidden charges, no conditions.</p>
+                    <div class="offer-details">
+                        <span>✓ Free .com / .in / .org Domain</span>
+                        <span>✓ Premium Hosting Included</span>
+                        <span>✓ SSL Certificate</span>
+                        <span>✓ 99.9% Uptime</span>
+                        <span>✓ 24×7 Support</span>
+                    </div>
+                </div>
+                <div style="display:flex;flex-direction:column;justify-content:center;text-align:center;background:rgba(79,108,247,0.04);border-radius:20px;padding:24px;">
+                    <span style="font-size:3rem;">🎁</span>
+                    <p style="font-size:1.1rem;font-weight:600;margin-top:8px;">Worth ₹5,000+</p>
+                    <p style="color:#8899bb;font-size:0.9rem;">Absolutely Free with any project</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PROJECT CREATION FORM ===== -->
+    <section style="padding-top:0;">
+        <div class="container">
+            <div class="form-section">
+                <h3>📝 Start Your <span class="gradient-text">Project</span></h3>
+                <p class="form-sub">Fill in the details below and we'll get back to you within 24 hours with a custom proposal.</p>
+
+                <form id="projectForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Full Name *</label>
+                            <input type="text" id="fullName" placeholder="Enter your full name" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Email Address *</label>
+                            <input type="email" id="email" placeholder="you@example.com" required />
+                        </div>
+                        <div class="form-group">
+                            <label>Phone Number</label>
+                            <input type="tel" id="phone" placeholder="+91 98765 43210" />
+                        </div>
+                        <div class="form-group">
+                            <label>Select Plan *</label>
+                            <select id="planSelect" required>
+                                <option value="">Choose a plan...</option>
+                                <option value="Starter">Starter — ₹10,000</option>
+                                <option value="Professional">Professional — ₹20,000</option>
+                                <option value="Business">Business — ₹30,000</option>
+                                <option value="Enterprise">Enterprise — ₹50,000+</option>
+                                <option value="custom">Custom Quote</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label>Project Type *</label>
+                            <select id="projectType" required>
+                                <option value="">Select project type...</option>
+                                <option value="website">Business Website</option>
+                                <option value="corporate">Corporate Website</option>
+                                <option value="ecommerce">Ecommerce Platform</option>
+                                <option value="saas">SaaS Application</option>
+                                <option value="crm">CRM System</option>
+                                <option value="erp">ERP Solution</option>
+                                <option value="mobile">Mobile App</option>
+                                <option value="dashboard">Admin Dashboard</option>
+                                <option value="ai">AI Application</option>
+                                <option value="mvp">Startup MVP</option>
+                                <option value="landing">Landing Page</option>
+                                <option value="portfolio">Portfolio Website</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label>Technology Preferences</label>
+                            <select id="techSelect">
+                                <option value="">Select preferred technologies...</option>
+                                <option value="react">React / Next.js</option>
+                                <option value="angular">Angular</option>
+                                <option value="vue">Vue.js</option>
+                                <option value="node">Node.js / Express</option>
+                                <option value="python">Python / Django</option>
+                                <option value="php">PHP / Laravel</option>
+                                <option value="flutter">Flutter</option>
+                                <option value="react-native">React Native</option>
+                                <option value="aws">AWS / Cloud</option>
+                                <option value="ai">AI / ML (OpenAI, TensorFlow)</option>
+                                <option value="blockchain">Blockchain / Web3</option>
+                            </select>
+                        </div>
+                        <div class="form-group full">
+                            <label>Project Description *</label>
+                            <textarea id="projectDesc" placeholder="Tell us about your project — goals, features, timeline, budget, and any specific requirements..." required></textarea>
+                        </div>
+                        <div class="form-group full">
+                            <label>Additional Notes</label>
+                            <input type="text" id="additionalNotes" placeholder="Any additional information you'd like to share..." />
+                        </div>
+                    </div>
+
+                    <!-- Estimate Display -->
+                    <div class="estimate-display" id="estimateDisplay">
+                        <div>
+                            <div class="est-label">Estimated Project Cost</div>
+                            <div class="est-value" id="estValue">₹0</div>
+                        </div>
+                        <div>
+                            <div class="est-label">Includes</div>
+                            <div class="est-breakdown" id="estBreakdown">Free Domain + Hosting • Design • Development • Testing • Deployment</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width:auto;margin-top:20px;padding:16px 48px;">
+                        🚀 Submit Project →
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA ===== -->
+    <section>
+        <div class="container">
+            <div class="cta-section">
+                <h2>Ready to Build Your <span class="gradient-text">Digital Product?</span></h2>
+                <p>Let's discuss your vision and create something amazing together. Get a free consultation today.</p>
+                <div style="display:flex;flex-wrap:wrap;gap:16px;justify-content:center;">
+                    <a href="index.html#contact" class="btn btn-primary">Book Free Consultation →</a>
+                    <button class="btn btn-secondary" onclick="document.getElementById('projectForm').scrollIntoView({behavior:'smooth'})">Start Your Project</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <h3 style="font-size:1.6rem;">Maxtorn<span style="color:#4f6cf7;">.</span></h3>
+                    <p>Building digital products that shape tomorrow. Trusted by 220+ clients worldwide.</p>
+                </div>
+                <div class="footer-col"><h5>Services</h5><a href="service.html">Web Development</a><a href="service.html">Mobile Apps</a><a href="service.html">AI Solutions</a><a href="service.html">Cloud</a></div>
+                <div class="footer-col"><h5>Resources</h5><a href="#">Blog</a><a href="#">Case Studies</a><a href="#">Documentation</a><a href="#">Careers</a></div>
+                <div class="footer-col"><h5>Company</h5><a href="index.html">About</a><a href="#">Privacy Policy</a><a href="#">Terms</a><a href="get-started.html">Get Started</a></div>
+                <div class="footer-col"><h5>Connect</h5><a href="#">LinkedIn</a><a href="#">Twitter</a><a href="#">GitHub</a><a href="#">YouTube</a></div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2026 Maxtorn. All rights reserved. Made with ❤️ in India</span>
+                <div class="footer-socials">
+                    <a href="#">✕</a>
+                    <a href="#">●</a>
+                    <a href="#">◆</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== FLOATING ELEMENTS ===== -->
+    <button class="float-whatsapp" aria-label="Contact on WhatsApp" onclick="alert('📱 WhatsApp: +91 98765 43210\n\nChat with our team instantly!')">💬</button>
+    <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+    <script>
+        // ===== PLAN SELECTION =====
+        function selectPlan(name, price) {
+            const select = document.getElementById('planSelect');
+            const options = select.options;
+            for (let i = 0; i < options.length; i++) {
+                if (options[i].text.includes(name)) {
+                    select.selectedIndex = i;
+                    break;
+                }
+            }
+            document.getElementById('projectForm').scrollIntoView({ behavior: 'smooth' });
+            updateEstimate();
+        }
+
+        // ===== ESTIMATE CALCULATOR =====
+        function updateEstimate() {
+            const planSelect = document.getElementById('planSelect');
+            const estimateDisplay = document.getElementById('estimateDisplay');
+            const estValue = document.getElementById('estValue');
+            const estBreakdown = document.getElementById('estBreakdown');
+
+            const plan = planSelect.value;
+            const prices = {
+                'Starter': 10000,
+                'Professional': 20000,
+                'Business': 30000,
+                'Enterprise': 50000,
+                'custom': 0
+            };
+
+            const price = prices[plan] || 0;
+            const planNames = {
+                'Starter': 'Starter Plan',
+                'Professional': 'Professional Plan',
+                'Business': 'Business Plan',
+                'Enterprise': 'Enterprise Plan',
+                'custom': 'Custom Quote'
+            };
+
+            if (price > 0) {
+                estimateDisplay.classList.add('show');
+                estValue.textContent = `₹${price.toLocaleString()}`;
+                estBreakdown.textContent =
+                `${planNames[plan] || ''} • Free Domain + Hosting • Design • Development • Testing • Deployment`;
+            } else if (plan === 'custom') {
+                estimateDisplay.classList.add('show');
+                estValue.textContent = 'Custom Quote';
+                estBreakdown.textContent = 'We\'ll provide a custom quote based on your requirements. Free Domain + Hosting included.';
+            } else {
+                estimateDisplay.classList.remove('show');
+            }
+        }
+
+        document.getElementById('planSelect').addEventListener('change', updateEstimate);
+
+        // ===== FORM SUBMISSION =====
+        document.getElementById('projectForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('fullName').value;
+            const email = document.getElementById('email').value;
+            const plan = document.getElementById('planSelect').value;
+            const type = document.getElementById('projectType').value;
+            const tech = document.getElementById('techSelect').value;
+            const desc = document.getElementById('projectDesc').value;
+
+            if (!name || !email || !plan || !type || !desc) {
+                alert('⚠️ Please fill in all required fields.');
+                return;
+            }
+
+            // Get price for confirmation
+            const prices = { 'Starter': 10000, 'Professional': 20000, 'Business': 30000, 'Enterprise': 50000, 'custom': 0 };
+            const price = prices[plan] || 0;
+
+            const msg = `✅ Thank you, ${name}!\n\n` +
+                `📋 Project Details:\n` +
+                `• Plan: ${plan} ${price > 0 ? '(₹' + price.toLocaleString() + ')' : '(Custom Quote)'}\n` +
+                `• Project Type: ${document.getElementById('projectType').options[document.getElementById('projectType').selectedIndex].text}\n` +
+                `• Technology: ${document.getElementById('techSelect').options[document.getElementById('techSelect').selectedIndex].text || 'Not specified'}\n` +
+                `• Email: ${email}\n\n` +
+                `🎁 FREE Domain & Hosting for 1 Year Included!\n\n` +
+                `Our team will review your project and get back to you within 24 hours.`;
+
+            alert(msg);
+            this.reset();
+            document.getElementById('estimateDisplay').classList.remove('show');
+
+            // Track conversion
+            if (typeof gtag !== 'undefined') {
+                gtag('event', 'conversion', { 'send_to': 'AW-XXXXX/XXXXX' });
+            }
+        });
+
+        // ===== LOADER =====
+        window.addEventListener('load', () => {
+            document.getElementById('loader').classList.add('hidden');
+        });
+
+        // ===== NAVBAR SCROLL =====
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            navbar.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        // ===== HAMBURGER =====
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // ===== PROGRESS BAR =====
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.scrollY;
+            const height = document.documentElement.scrollHeight - window.innerHeight;
+            document.getElementById('progressBar').style.width = (scrollTop / height) * 100 + '%';
+        });
+
+        // ===== BACK TO TOP =====
+        document.getElementById('backTop').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===== CURSOR GLOW =====
+        const cursorGlow = document.getElementById('cursorGlow');
+        document.addEventListener('mousemove', (e) => {
+            cursorGlow.style.left = e.clientX + 'px';
+            cursorGlow.style.top = e.clientY + 'px';
+        });
+
+        // ===== 3D TILT ON CARDS =====
+        document.querySelectorAll('.pricing-card').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = (e.clientX - rect.left) / rect.width - 0.5;
+                const y = (e.clientY - rect.top) / rect.height - 0.5;
+                card.style.transform = `perspective(600px) rotateY(${x * 6}deg) rotateX(${-y * 6}deg) translateY(-6px)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(600px) rotateY(0) rotateX(0) translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
